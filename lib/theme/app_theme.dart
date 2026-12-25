@@ -22,6 +22,7 @@ class AppColors {
   // Brand accent
   static const Color gold = Color(0xFFF5A600);
   static const Color goldSoft = Color(0xFFFEF3C7);
+  static const Color goldBorder = Color(0xFFF7E8C7);
 
   // Status
   static const Color success = Color(0xFF16A34A);
@@ -132,10 +133,10 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationThemeData(
         filled: true,
-        fillColor: AppColors.surface,
+        fillColor: AppColors.surfaceMuted,
         isDense: true,
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
+          horizontal: 14,
           vertical: 16,
         ),
         hintStyle: textTheme.bodyMedium?.copyWith(color: AppColors.inkSubtle),
@@ -144,8 +145,22 @@ class AppTheme {
           color: AppColors.inkMuted,
           fontWeight: FontWeight.w600,
         ),
+        helperStyle: textTheme.bodySmall?.copyWith(
+          color: AppColors.inkMuted,
+          fontSize: 12.5,
+          height: 1.45,
+        ),
+        helperMaxLines: 3,
         prefixIconColor: AppColors.inkMuted,
         suffixIconColor: AppColors.inkMuted,
+        prefixIconConstraints: const BoxConstraints(
+          minWidth: 40,
+          minHeight: 44,
+        ),
+        suffixIconConstraints: const BoxConstraints(
+          minWidth: 40,
+          minHeight: 44,
+        ),
         border: outlineBorder,
         enabledBorder: outlineBorder,
         disabledBorder: outlineBorder,

@@ -6,6 +6,7 @@ import '../theme/app_theme.dart';
 class CustomInput extends StatefulWidget {
   final String hint;
   final String label;
+  final String? helperText;
   final TextEditingController controller;
   final bool obscureText;
   final TextInputType? keyboardType;
@@ -22,6 +23,7 @@ class CustomInput extends StatefulWidget {
     super.key,
     required this.hint,
     required this.label,
+    this.helperText,
     required this.controller,
     this.obscureText = false,
     this.keyboardType,
@@ -125,6 +127,7 @@ class _CustomInputState extends State<CustomInput> {
       ),
       decoration: InputDecoration(
         hintText: widget.hint,
+        helperText: widget.helperText,
         prefixIcon:
             widget.prefixIcon != null
                 ? IconButton(
@@ -137,6 +140,10 @@ class _CustomInputState extends State<CustomInput> {
                       widget.isLoading
                           ? null
                           : (widget.enableSpeech ? _toggleListening : null),
+                  style: IconButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    minimumSize: const Size(40, 44),
+                  ),
                 )
                 : null,
         suffixIcon:
@@ -185,7 +192,7 @@ class _CustomInputState extends State<CustomInput> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Padding(
-          padding: const EdgeInsets.only(left: 2, bottom: 8),
+          padding: const EdgeInsets.only(left: 2, bottom: 12),
           child: Text(
             widget.label,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(

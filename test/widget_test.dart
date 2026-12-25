@@ -5,15 +5,17 @@ import 'package:bee_present/main.dart';
 import 'package:bee_present/theme/app_theme.dart';
 
 void main() {
-  testWidgets('renders reusable components with the BeePresent theme', (
+  testWidgets('login screen renders with the BeePresent theme', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const MyApp());
 
+    expect(find.text('Bee Present'), findsOneWidget);
+    expect(find.text('Be here. Bee present.'), findsOneWidget);
     expect(find.text('Welcome back'), findsOneWidget);
     expect(find.text('Email address'), findsOneWidget);
-    expect(find.text('Password'), findsOneWidget);
-    expect(find.text('Sign in'), findsOneWidget);
+    expect(find.text('Send verification code'), findsOneWidget);
+    expect(find.text('Attendance synced in real time'), findsOneWidget);
 
     final context = tester.element(find.text('Welcome back'));
     final theme = Theme.of(context);

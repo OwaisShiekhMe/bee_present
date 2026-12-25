@@ -79,28 +79,35 @@ class CustomButton extends StatelessWidget {
                       valueColor: AlwaysStoppedAnimation<Color>(foreground),
                     ),
                   )
-                : Row(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      if (icon != null) ...[
-                        Icon(icon, color: foreground, size: 20),
-                        const SizedBox(width: 8),
-                      ],
-                      Text(
-                        text,
-                        style: TextStyle(
-                          color: foreground,
-                          fontSize: 15.5,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.1,
+                : Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        if (icon != null) ...[
+                          Icon(icon, color: foreground, size: 20),
+                          const SizedBox(width: 8),
+                        ],
+                        Flexible(
+                          child: Text(
+                            text,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: foreground,
+                              fontSize: 15.5,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.1,
+                            ),
+                          ),
                         ),
-                      ),
-                      if (suffixIcon != null) ...[
-                        const SizedBox(width: 8),
-                        Icon(suffixIcon, color: accent, size: 18),
+                        if (suffixIcon != null) ...[
+                          const SizedBox(width: 8),
+                          Icon(suffixIcon, color: accent, size: 18),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
           ),
         ),
