@@ -23,4 +23,28 @@ void main() {
     expect(theme.colorScheme.primary, AppColors.ink);
     expect(theme.colorScheme.secondary, AppColors.gold);
   });
+
+  testWidgets('send verification code opens the check email screen', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+
+    await tester.enterText(
+      find.byType(TextFormField),
+      'principal@school.edu',
+    );
+    await tester.tap(find.text('Send verification code'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Check your email'), findsOneWidget);
+    expect(find.text('principal@school.edu'), findsOneWidget);
+    expect(find.text('Verification code'), findsOneWidget);
+    expect(find.text('Verify & sign in'), findsOneWidget);
+    expect(find.text('Resend code'), findsOneWidget);
+    expect(find.text('Change email'), findsOneWidget);
+
+    await tester.tap(find.text('Change email'));
+    await tester.pumpAndSettle();
+    expect(find.text('Welcome back'), findsOneWidget);
+  });
 }
